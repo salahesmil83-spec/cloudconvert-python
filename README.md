@@ -1,10 +1,10 @@
 # SISA (SITR Intelligent Storage Analyzer) - scaffold
 
-This repository branch `sisa-scaffold` contains a minimal, secure scaffold for SISA.
+This branch `sisa-scaffold` contains an initial, minimal scaffold for SISA.
 
 Quick start
 
-- Install Poetry (https://python-poetry.org/)
+- Install Poetry: https://python-poetry.org/
 - poetry install
 - poetry run uvicorn src.sisa.app:app --reload --port 8000
 

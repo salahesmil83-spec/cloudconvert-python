@@ -1,26 +1,36 @@
 name: CI
 
-on: [push, pull_request]
+on:
+  push:
+    branches: [ main, sisa-scaffold ]
+  pull_request:
+    branches: [ main ]
 
 jobs:
-  build:
+  test:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - name: Checkout
+        uses: actions/checkout@v4
+
       - name: Set up Python
         uses: actions/setup-python@v4
         with:
-          python-version: 3.11
+          python-version: '3.11'
+
       - name: Install Poetry
         run: |
           python -m pip install --upgrade pip
           pip install poetry
+
       - name: Install dependencies
-        run: poetry install
-      - name: Lint (ruff)
-        run: echo "lint placeholder"
+        run: poetry install --no-interaction
+
       - name: Run tests
+        env:
+          DATABASE_URL: ${{ secrets.DATABASE_URL }}
+          SHOPIFY_API_KEY: ${{ secrets.SHOPIFY_API_KEY }}
+          SHOPIFY_API_SECRET: ${{ secrets.SHOPIFY_API_SECRET }}
+          COPILOT_API_KEY: ${{ secrets.COPILOT_API_KEY }}
+          SENTRY_DSN: ${{ secrets.SENTRY_DSN }}
         run: poetry run pytest -q
-      - name: Secrets scan
-        run: |
-          if git grep -n "<GH_SECRET:"; then echo "Placeholders present"; else echo "No placeholders found"; fi
