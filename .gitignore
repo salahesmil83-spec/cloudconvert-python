@@ -1,6 +1,11 @@
-.idea
-dist/
-build/
-cloudconvert.egg-info/
-*.egg
-**/__pycache__
+.venv/
+__pycache__/
+*.py[cod]
+.sqllite
+.env
+.env.*
+.sitr_secrets/
+.DS_Store
+.idea/
+.vscode/
+.sensitive*
