@@ -1,0 +1,17 @@
+# CODEOWNERS — repository maintainers and code owners
+
+# Require reviews from the repo owner for changes to core code
+# Use GitHub usernames or teams (format: @org/team-name)
+
+# Owners for all SISA source
+/src/sisa/ @salahesmil83-spec
+
+# Owners for docs and legal templates
+/docs/ @salahesmil83-spec
+/docs/legal/ @salahesmil83-spec
+
+# Owners for CI, workflows and repository config
+/.github/ @salahesmil83-spec
+
+# Default owner for everything else
+* @salahesmil83-spec

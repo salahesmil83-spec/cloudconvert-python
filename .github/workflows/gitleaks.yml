@@ -1,0 +1,32 @@
+name: Gitleaks secret scan
+
+on:
+  push:
+    branches: [ main, sisa-scaffold ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  gitleaks-scan:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Run gitleaks scan
+        uses: zricethezav/gitleaks-action@v1
+        with:
+          args: --redact --report-format json --report-path gitleaks-report.json
+
+      - name: Upload gitleaks report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: gitleaks-report
+          path: gitleaks-report.json
+
+      - name: Fail on findings
+        if: steps.gitleaks-scan.outputs.exit_code != '0'
+        run: |
+          echo "Gitleaks found potential secrets. See artifact gitleaks-report.json"
+          exit 1
